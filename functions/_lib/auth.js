@@ -51,7 +51,7 @@ export async function createSession(db, userId) {
 }
 export async function currentUser(request, db) {
   const raw = request.headers.get("Cookie") || "";
-  const match = raw.match(/(?:^|;\\s*)orbit_session=([a-f0-9]{64})/);
+  const match = raw.match(/(?:^|;\s*)orbit_session=([a-f0-9]{64})/);
   if (!match) return null;
   const now = Math.floor(Date.now() / 1000);
   return await db.prepare(`SELECT users.id, users.username, users.created_at
