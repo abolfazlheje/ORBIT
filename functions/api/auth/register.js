@@ -8,7 +8,7 @@ export async function onRequestPost({ request, env }) {
   const password = String(body.password || "");
   const accepted = body.acceptedRules === true;
   if (!usernamePattern.test(username)) return json({ error: "نام کاربری باید ۳ تا ۲۰ نویسه و فقط شامل حروف انگلیسی، عدد یا _ باشد." }, 400);
-  if (email.length > 254 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) return json({ error: "ایمیل معتبر وارد کن." }, 400);
+  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: "ایمیل معتبر وارد کن." }, 400);
   if (password.length < 12 || password.length > 128) return json({ error: "رمز عبور باید حداقل ۱۲ نویسه داشته باشد." }, 400);
   if (!accepted) return json({ error: "برای ادامه باید قوانین و نکات ایمنی را تأیید کنی." }, 400);
   const id = crypto.randomUUID();
