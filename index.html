@@ -67,7 +67,7 @@ body{background:radial-gradient(ellipse at 48% -18%,#30245b 0,transparent 38%),r
 <header class="topbar shell">
 <a class="brand" href="#" aria-label="ORBIT"><span class="brandmark"><svg viewBox="0 0 24 24" fill="none" stroke="#101321" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.7" transform="rotate(-28 12 12)"/></svg></span>ORBIT</a>
 <label class="search">⌕ <input id="searchInput" type="search" placeholder="جستجو در اوربیت..." aria-label="جستجو"></label>
-<div class="top-actions"><button class="auth-open" id="authOpen">ورود / عضویت</button><button class="iconbtn" aria-label="پیام‌ها" onclick="toast('بخش پیام‌ها در نسخه نمایشی است')">✉</button><button class="iconbtn" aria-label="اعلان‌ها" onclick="toast('فعلاً اعلان تازه‌ای نداری')">♧</button><div class="avatar">A</div></div>
+<div class="top-actions"><button class="auth-open" id="authOpen" onclick="document.getElementById('authModal').classList.add('show')">ورود / عضویت</button><button class="iconbtn" aria-label="پیام‌ها" onclick="toast('بخش پیام‌ها در نسخه نمایشی است')">✉</button><button class="iconbtn" aria-label="اعلان‌ها" onclick="toast('فعلاً اعلان تازه‌ای نداری')">♧</button><div class="avatar">A</div></div>
 </header>
 <div class="shell layout">
 <aside class="side leftside">
