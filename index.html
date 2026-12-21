@@ -21,6 +21,46 @@
 @media(max-width:720px){.auth-open{padding:7px 9px}}
 @media(max-width:1100px){.layout{grid-template-columns:210px minmax(0,650px)}.rightside{display:none}.brand{min-width:160px}}
 @media(max-width:720px){.shell{padding:0 13px}.topbar{height:62px;gap:10px}.brand{min-width:auto;font-size:19px}.brandmark{width:33px;height:33px}.search{height:38px;padding:0 10px}.top-actions .iconbtn{display:none}.top-actions{gap:7px}.top-actions .avatar{width:33px;height:33px}.layout{display:block;padding-top:20px;padding-bottom:80px}.leftside{display:none}.welcome h1{font-size:19px}.welcome p{font-size:10px}.online-pill{font-size:9px}.stories{padding:13px;border-radius:17px}.storyrow{gap:12px}.story{flex-basis:58px}.storyring{width:55px;height:55px}.composer,.post{padding:14px;border-radius:17px}.compose-tools .tool:nth-child(n+3){display:none}.postvisual{min-height:155px}.postactions{justify-content:space-between;gap:5px}.mobilebar{position:fixed;display:flex;bottom:0;left:0;right:0;height:65px;background:#0d111cf5;backdrop-filter:blur(18px);border-top:1px solid var(--line);z-index:30;justify-content:space-around;align-items:center;padding-bottom:env(safe-area-inset-bottom)}.mobilebar button{border:0;background:none;color:#8993a8;font-size:19px;display:grid;gap:2px;justify-items:center}.mobilebar button span{font-size:9px}.mobilebar button.active{color:#bbaaff}.footer-note{padding-bottom:18px}}
+
+/* ORBIT refresh: clearer hierarchy, richer discovery and mobile feed */
+:root{--bg:#080b13;--surface:#111827;--surface2:#182235;--line:#ffffff14;--purple:#a58bff;--cyan:#65e2d1;--pink:#f09ac5;--radius:22px}
+body{background:radial-gradient(ellipse at 48% -18%,#30245b 0,transparent 38%),radial-gradient(ellipse at 100% 45%,#10333a33 0,transparent 34%),var(--bg)}
+.layout{gap:22px;padding-top:22px}
+.welcome{padding:18px 20px;border:1px solid #a58bff25;border-radius:20px;background:linear-gradient(110deg,#a58bff12,#65e2d10a);margin-bottom:16px}
+.welcome h1{font-size:21px;letter-spacing:-.4px}
+.welcome p{font-size:12px;line-height:1.9}
+.stories,.composer,.post,.side-card,.profile-mini{box-shadow:0 12px 36px #0002}
+.stories{background:linear-gradient(145deg,#171d2c,#101622)}
+.storyring{padding:3px;background:conic-gradient(from 30deg,#65e2d1,#a58bff,#f09ac5,#65e2d1)}
+.storyring.seen{background:#41495a}
+.composer{background:linear-gradient(145deg,#171e2e,#111722)}
+.composeinput{background:#0b111d;border-radius:16px;min-height:48px}
+.publish{background:linear-gradient(110deg,#a58bff,#7563e8);box-shadow:0 7px 20px #8068e744}
+.feedtabs{position:sticky;top:76px;z-index:10;background:#090d17ed;backdrop-filter:blur(16px);padding:0 10px;border-radius:12px 12px 0 0}
+.post{background:linear-gradient(145deg,#151d2c,#101622);padding:19px}
+.posttext{font-size:14px;line-height:2.05}
+.postvisual{min-height:230px;background:radial-gradient(circle at 50% 44%,#8d78ed55,transparent 35%),linear-gradient(135deg,#18243b,#15333b)}
+.postactions{padding-top:15px}
+.postactions button{font-size:12px}
+.navitem{font-size:13px;padding:13px 14px}
+.navitem.active{background:linear-gradient(90deg,#a58bff20,#65e2d10c);border:1px solid #a58bff20}
+.side-card{background:linear-gradient(145deg,#151d2b,#101622)}
+.topic-strip{display:flex;gap:9px;overflow:auto;padding:2px 1px 15px;margin-bottom:2px;scrollbar-width:none}
+.topic-strip::-webkit-scrollbar{display:none}
+.topic-chip{flex:0 0 auto;border:1px solid #ffffff16;background:#111a29;color:#c6cde0;border-radius:999px;padding:9px 14px;font-size:11px}
+.topic-chip:first-child{border-color:#a58bff66;background:#a58bff17;color:#d5caff}
+.topic-chip:active{transform:scale(.97)}
+@media(max-width:720px){
+ .layout{padding-top:12px}
+ .welcome{padding:14px 15px;margin-bottom:13px}
+ .welcome h1{font-size:18px}
+ .feedtabs{top:61px}
+ .post{padding:15px;margin-bottom:12px}
+ .postvisual{min-height:195px}
+ .stories{padding:14px 12px}
+ .mobilebar{height:68px;background:#0b101cf7}
+}
+
 </style>
 </head>
 <body>
@@ -45,6 +85,14 @@
 <button class="story" data-story="سام"><div class="storyring seen"><div class="storyface">س</div></div><small>سام</small></button>
 <button class="story" data-story="رها"><div class="storyring"><div class="storyface">ر</div></div><small>رها</small></button>
 </div></section>
+<section class="topic-strip" aria-label="موضوعات پیشنهادی">
+<button class="topic-chip" data-topic="همه">✦ همه موضوعات</button>
+<button class="topic-chip" data-topic="طراحی">🎨 طراحی و خلاقیت</button>
+<button class="topic-chip" data-topic="تکنولوژی">⌘ تکنولوژی</button>
+<button class="topic-chip" data-topic="یادگیری">✎ یادگیری</button>
+<button class="topic-chip" data-topic="کتاب">▤ کتاب و فرهنگ</button>
+<button class="topic-chip" data-topic="زندگی">☼ سبک زندگی</button>
+</section>
 <section class="composer"><div class="composehead"><div class="avatar">A</div><button class="composeinput" id="openComposer">چه چیزی در ذهنت می‌گذرد؟</button></div><div class="composebottom"><div class="compose-tools"><button class="tool" id="photoBtn">▧ تصویر</button><button class="tool" id="ideaBtn">✧ ایده</button><button class="tool" id="pollBtn">▤ نظرسنجی</button></div><button class="publish" id="composeBtn">نوشتن پست</button></div></section>
 <div class="feedtabs"><button class="active" data-feed="همه">برای تو</button><button data-feed="دنبال‌شونده‌ها">دنبال‌شونده‌ها</button><button data-feed="جدیدترین">جدیدترین</button></div>
 <div id="feed">
@@ -76,6 +124,15 @@ $('#composerModal').addEventListener('click',e=>{if(e.target.id==='composerModal
 $('#publishPost').addEventListener('click',()=>{const text=$('#postText').value.trim();if(!text){toast('اول چیزی بنویس تا منتشرش کنیم');return}const card=document.createElement('article');card.className='post';card.dataset.search=text;const head=document.createElement('div');head.className='posthead';head.innerHTML='<div class="avatar">A</div><div class="author"><b>عضو اوربیت</b><span>@orbit_member · همین حالا</span></div>';const p=document.createElement('p');p.className='posttext';p.textContent=text;const actions=document.createElement('div');actions.className='postactions';actions.innerHTML='<button class="like">♡ پسندیدن <span>۰</span></button><button class="comment">◯ گفتگو <span>۰</span></button><button class="share">↗ اشتراک</button><button class="save">◇ ذخیره</button>';card.append(head,p,actions);$('#feed').prepend(card);$('#composerModal').classList.remove('show');$('#postText').value='';wireCard(card);toast('پست به پیش‌نمایش اضافه شد؛ هنوز عمومی نیست')});
 function wireCard(card){card.querySelector('.like')?.addEventListener('click',e=>{const b=e.currentTarget;b.classList.toggle('liked');const n=b.querySelector('span');n.textContent=Number(n.textContent)+(b.classList.contains('liked')?1:-1);b.firstChild.textContent=b.classList.contains('liked')?'♥ پسندیدن ':'♡ پسندیدن '});card.querySelector('.comment')?.addEventListener('click',()=>toast('گفتگو در نسخه نمایشی هنوز فعال نیست'));card.querySelector('.share')?.addEventListener('click',()=>{if(navigator.share)navigator.share({title:'ORBIT',text:'گفتگو در ORBIT'}).catch(()=>{});else toast('اشتراک‌گذاری از منوی مرورگر امکان‌پذیر است')});card.querySelector('.save')?.addEventListener('click',e=>{e.currentTarget.classList.toggle('liked');toast(e.currentTarget.classList.contains('liked')?'به ذخیره‌شده‌ها اضافه شد':'از ذخیره‌شده‌ها برداشته شد')})}
 $('.post').forEach(wireCard);
+
+$('.topic-chip').forEach(btn=>btn.addEventListener('click',()=>{
+ const topic=btn.dataset.topic;
+ $('.topic-chip').forEach(x=>x.classList.toggle('active',x===btn));
+ const posts=[...$('#feed').querySelectorAll('.post')];
+ posts.forEach(post=>{post.hidden=topic!=='همه' && !(post.dataset.search||'').includes(topic)});
+ if(topic!=='همه' && !posts.some(p=>!p.hidden)) toast('هنوز پست نمایشی در این موضوع نداریم');
+}));
+
 let authMode='login';
 const authModal=$('#authModal'), authForm=$('#authForm');
 function setAuthMode(mode){
