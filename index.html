@@ -11,7 +11,7 @@
 </style></head>
 <body><div class="toast" id="toast"></div>
 <div class="app">
-<header class="top"><div class="brand"><div class="logo">O</div>ORBIT</div><div class="top-actions"><button class="iconbtn" aria-label="جست‌وجو" onclick="notify('جست‌وجو به‌زودی فعال می‌شود')">⌕</button><button class="iconbtn" aria-label="پیام‌ها" onclick="notify('پیام‌رسانی در مرحله بعد اضافه می‌شود')">✉</button></div></header>
+<header class="top"><div class="brand"><div class="logo">O</div>ORBIT</div><div class="top-actions"><button class="iconbtn" aria-label="جست‌وجو" onclick="notify('جست‌وجو به‌زودی فعال می‌شود')">⌕</button><button class="iconbtn" aria-label="پیام‌ها" onclick="notify('پیام‌رسانی در مرحله بعد اضافه می‌شود')">✉</button><button class="primary" id="authButton" onclick="authButtonClick()">ورود / عضویت</button></div></header>
 <div class="layout"><main class="main">
 <section class="panel stories" id="stories">
 <div class="story add" onclick="notify('ساخت استوری به‌زودی فعال می‌شود')"><div class="story-ring">＋</div>استوری شما</div>
@@ -32,7 +32,7 @@
 <div class="suggest"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop" alt=""><div><strong>نیلا احمدی</strong><small>علاقه‌مند به سفر</small></div><button class="follow" onclick="follow(this)">دنبال‌کردن</button></div>
 <p style="color:var(--muted);font-size:10px;line-height:2;margin-top:25px">ORBIT · نسخه نمایشی<br>ساخته‌شده برای ارتباط و اشتراک لحظه‌ها</p></aside></div></div>
 <nav class="nav"><button class="active" onclick="navTo(this,'خانه')"><span>⌂</span>خانه</button><button onclick="navTo(this,'اکتشاف')"><span>⌕</span>اکتشاف</button><button onclick="openComposer()"><span>⊕</span>ایجاد</button><button onclick="navTo(this,'فعالیت‌ها')"><span>♡</span>فعالیت‌ها</button><button onclick="navTo(this,'پروفایل')"><span>◉</span>پروفایل</button></nav>
-<div class="modal" id="composer"><div class="dialog"><h3>یک لحظه را به اشتراک بگذار</h3><textarea id="postText" placeholder="در مدار تو چه می‌گذرد؟"></textarea><div class="dialog-foot"><button class="softbtn" onclick="closeComposer()">انصراف</button><button class="primary" onclick="publish()">انتشار پست</button></div><p style="font-size:10px;color:var(--muted)">این نسخه نمایشی است؛ پست‌ها هنوز روی سرور ذخیره نمی‌شوند.</p></div></div>
+<div class="modal" id="authModal"><div class="dialog"><h3 id="authTitle">ورود به ORBIT</h3><div style="display:flex;gap:8px;margin-bottom:15px"><button class="softbtn" id="loginTab" onclick="setAuthMode('login')">ورود</button><button class="softbtn" id="registerTab" onclick="setAuthMode('register')">ساخت حساب</button></div><form id="authForm"><div id="registerFields" style="display:none"><input class="compose-input" id="displayName" placeholder="نام نمایشی" maxlength="40" style="width:100%;margin-bottom:10px"><input class="compose-input" id="username" placeholder="نام کاربری انگلیسی" maxlength="24" style="width:100%;margin-bottom:10px"><input class="compose-input" id="email" type="email" placeholder="ایمیل" maxlength="254" style="width:100%;margin-bottom:10px"></div><input class="compose-input" id="identity" placeholder="ایمیل یا نام کاربری" autocomplete="username" style="width:100%;margin-bottom:10px"><input class="compose-input" id="authPassword" type="password" placeholder="رمز عبور (حداقل ۱۲ نویسه)" autocomplete="current-password" minlength="12" maxlength="128" style="width:100%"><p id="authMessage" style="font-size:12px;color:var(--muted);line-height:1.8"></p><div class="dialog-foot"><button type="button" class="softbtn" onclick="closeAuth()">انصراف</button><button class="primary" id="authSubmit" type="submit">ورود</button></div></form><p style="font-size:10px;color:var(--muted)">برای آزمایش از رمز عبور منحصربه‌فرد استفاده کن؛ رمز حساب‌های دیگر را وارد نکن.</p></div></div><div class="modal" id="composer"><div class="dialog"><h3>یک لحظه را به اشتراک بگذار</h3><textarea id="postText" placeholder="در مدار تو چه می‌گذرد؟"></textarea><div class="dialog-foot"><button class="softbtn" onclick="closeComposer()">انصراف</button><button class="primary" onclick="publish()">انتشار پست</button></div><p style="font-size:10px;color:var(--muted)">این نسخه نمایشی است؛ پست‌ها هنوز روی سرور ذخیره نمی‌شوند.</p></div></div>
 <script>
 function notify(s){const t=document.getElementById('toast');t.textContent=s;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2300)}
 function like(b){b.classList.toggle('liked');b.textContent=b.classList.contains('liked')?'♥':'♡'}
@@ -42,5 +42,40 @@ function navTo(b,s){document.querySelectorAll('.nav button').forEach(x=>x.classL
 function openComposer(){document.getElementById('composer').classList.add('open')}
 function closeComposer(){document.getElementById('composer').classList.remove('open')}
 function publish(){const v=document.getElementById('postText').value.trim();if(!v){notify('متن پست را بنویس');return}const el=document.createElement('article');el.className='panel post';el.innerHTML='<div class="post-head"><div class="post-user"><strong>کاربر ORBIT</strong><small>@your.orbit · همین حالا</small></div></div><div class="post-body"><div class="caption"></div></div>';el.querySelector('.caption').textContent=v;document.getElementById('feed').prepend(el);document.getElementById('postText').value='';closeComposer();notify('پست به فید نمایشی اضافه شد')}
+let authMode='login', signedInUser=null;
+function setAuthMode(mode){
+ authMode=mode;
+ document.getElementById('authTitle').textContent=mode==='login'?'ورود به ORBIT':'ساخت حساب ORBIT';
+ document.getElementById('registerFields').style.display=mode==='register'?'block':'none';
+ document.getElementById('identity').style.display=mode==='register'?'none':'block';
+ document.getElementById('authSubmit').textContent=mode==='register'?'ساخت حساب':'ورود';
+ document.getElementById('loginTab').style.borderColor=mode==='login'?'var(--accent)':'var(--line)';
+ document.getElementById('registerTab').style.borderColor=mode==='register'?'var(--accent)':'var(--line)';
+ document.getElementById('authMessage').textContent=mode==='register'?'نام کاربری: ۳ تا ۲۴ حرف انگلیسی، عدد یا زیرخط. رمز حداقل ۱۲ نویسه.':'';
+ document.getElementById('authPassword').autocomplete=mode==='register'?'new-password':'current-password';
+}
+function openAuth(){document.getElementById('authModal').classList.add('open');setAuthMode('login')}
+function closeAuth(){document.getElementById('authModal').classList.remove('open')}
+function authButtonClick(){if(signedInUser){fetch('/api/logout',{method:'POST',credentials:'same-origin'}).then(()=>{signedInUser=null;renderAuth();notify('از حساب خارج شدی')}).catch(()=>notify('خروج انجام نشد'))}else openAuth()}
+function renderAuth(){
+ document.getElementById('authButton').textContent=signedInUser?'خروج از حساب':'ورود / عضویت';
+ document.querySelector('.side .profile strong').textContent=signedInUser?.display_name||'کاربر ORBIT';
+ document.querySelector('.side .profile small').textContent=signedInUser?'@'+signedInUser.username:'@your.orbit';
+}
+async function loadSession(){try{const r=await fetch('/api/me',{credentials:'same-origin'});const d=await r.json();if(d.ok)signedInUser=d.user;renderAuth()}catch{}}
+document.getElementById('authForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const msg=document.getElementById('authMessage'), submit=document.getElementById('authSubmit');
+ const password=document.getElementById('authPassword').value;
+ const payload=authMode==='register'?{display_name:document.getElementById('displayName').value,username:document.getElementById('username').value,email:document.getElementById('email').value,password}:{identity:document.getElementById('identity').value,password};
+ submit.disabled=true;submit.textContent='لطفاً صبر کن…';msg.textContent='';
+ try{
+  const response=await fetch('/api/'+(authMode==='register'?'register':'login'),{method:'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:JSON.stringify(payload)});
+  const data=await response.json();if(!response.ok||!data.ok)throw new Error(data.error||'درخواست انجام نشد');
+  signedInUser=data.user;renderAuth();closeAuth();document.getElementById('authForm').reset();notify(authMode==='register'?'حساب ORBIT ساخته شد':'با موفقیت وارد شدی');
+ }catch(err){msg.textContent=err.message;msg.style.color='#ff9ba9'}
+ finally{submit.disabled=false;submit.textContent=authMode==='register'?'ساخت حساب':'ورود'}
+});
+loadSession();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))}
 </script></body></html>
