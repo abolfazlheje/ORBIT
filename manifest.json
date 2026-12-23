@@ -11,7 +11,7 @@
   "theme_color": "#090b10",
   "icons": [
     {
-      "src": "https://api.iconify.design/solar/orbit-bold-duotone.svg?color=%23b6a2ff",
+      "src": "/orbit-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
