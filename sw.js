@@ -1,4 +1,4 @@
-const CACHE = "orbit-shell-v1";
+const CACHE = "orbit-shell-v2";
 const SHELL = ["/", "/index.html", "/manifest.json"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)));
