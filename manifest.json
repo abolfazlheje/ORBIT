@@ -1,0 +1,20 @@
+{
+  "name": "ORBIT Social",
+  "short_name": "ORBIT",
+  "description": "شبکه اجتماعی ORBIT",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#090b10",
+  "theme_color": "#090b10",
+  "icons": [
+    {
+      "src": "https://api.iconify.design/solar/orbit-bold-duotone.svg?color=%23b6a2ff",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
