@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#090b10">
+<title>ORBIT Admin</title>
+<style>
+:root{color-scheme:dark;--bg:#090b10;--panel:#11151d;--line:#252c38;--text:#f4f6fb;--muted:#8b96a8;--accent:#b6a2ff;--cyan:#7be4dc}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#29213f 0,transparent 45%),var(--bg);color:var(--text);font:14px Inter,system-ui,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:28px 20px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:30px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:3px;font-size:20px}.logo{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#d9ceff,#8b78db 55%,#3e3a65);color:#090b10;font-size:24px}.tag{border:1px solid #51466f;background:#242036;color:var(--accent);padding:7px 11px;border-radius:30px;font-size:11px}
+h1{font-size:clamp(25px,4vw,36px);margin:0 0 8px}.sub{color:var(--muted);line-height:1.7;margin:0 0 24px}.notice{border:1px solid var(--line);background:#11151ddd;border-radius:20px;padding:22px;display:flex;gap:16px;align-items:flex-start}.notice-icon{width:42px;height:42px;flex:none;border-radius:14px;background:#242036;color:var(--accent);display:grid;place-items:center;font-size:20px}.notice h2{font-size:16px;margin:2px 0 8px}.notice p{color:var(--muted);line-height:1.8;margin:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}.item{border:1px solid var(--line);background:#11151ddd;border-radius:18px;padding:18px}.item strong{display:block;margin:8px 0 5px}.item span{color:var(--muted);font-size:12px;line-height:1.7}.ico{color:var(--accent);font-size:20px}
+footer{color:#697386;font-size:11px;margin-top:28px}
+@media(max-width:620px){.wrap{padding:20px 14px}.top{align-items:flex-start}.grid{grid-template-columns:1fr}.notice{padding:17px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top"><div class="brand"><div class="logo">O</div> ORBIT <span style="color:var(--muted);font-weight:500;letter-spacing:1px">ADMIN</span></div><span class="tag">OWNER PANEL</span></header>
+<h1>Admin Dashboard</h1>
+<p class="sub">Your private control center for the ORBIT community.</p>
+<section class="notice" role="status">
+<div class="notice-icon">🔒</div>
+<div><h2>Admin access is not enabled yet</h2><p>This dashboard is a design foundation only. Secure owner authentication and server-side authorization must be connected before any user data or management actions can appear here. No sample statistics are shown.</p></div>
+</section>
+<section class="grid" aria-label="Planned admin modules">
+<article class="item"><div class="ico">◉</div><strong>Users & Accounts</strong><span>Review registered accounts and manage account status with an audit trail.</span></article>
+<article class="item"><div class="ico">⚑</div><strong>Reports & Moderation</strong><span>Review community reports and record moderation decisions.</span></article>
+<article class="item"><div class="ico">↗</div><strong>Announcements</strong><span>Prepare public notices and review their audience before publishing.</span></article>
+<article class="item"><div class="ico">⌁</div><strong>Analytics & Growth</strong><span>View real registration, activity and growth metrics from the database.</span></article>
+</section>
+<footer>ORBIT Admin · Private owner workspace · Administrative actions require verified server-side authorization.</footer>
+</main>
+</body>
+</html>
