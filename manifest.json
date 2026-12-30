@@ -1,20 +1,13 @@
 {
   "name": "ORBIT Social",
   "short_name": "ORBIT",
-  "description": "شبکه اجتماعی ORBIT",
-  "lang": "fa",
-  "dir": "rtl",
+  "description": "ORBIT — Share moments. Find your people.",
+  "lang": "en",
+  "dir": "ltr",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#090b10",
-  "theme_color": "#090b10",
-  "icons": [
-    {
-      "src": "/orbit-icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
+  "background_color": "#f5f8fd",
+  "theme_color": "#f5f8fd",
+  "icons": [{"src": "/orbit-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]
 }
